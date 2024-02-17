@@ -6,7 +6,6 @@
 using namespace nlohmann;
 
 TEST_CASE("Cloning with options") {
-  // todo: this doesn't actually work lol, got to retrieve the values and compare them instead
   auto file_src = std::ifstream ("../tests/data/race_src.json");
   auto file_dst = std::fstream("../tests/data/race_dst.json");
   if (!file_src.is_open() || !file_dst.is_open()) {
@@ -20,9 +19,10 @@ TEST_CASE("Cloning with options") {
   REQUIRE(src != dst);
   auto opts = Cloner::ClonerOptions(true, false, true, true, false);
   Cloner::Cloner::clone(src, dst, opts);
-  REQUIRE(src.at("RaceConfig").at("Cars") == dst.at("RaceConfig").at("Cars"));
-  REQUIRE(src.at("RaceConfig").at("MaxClients") == dst.at("RaceConfig").at("MaxClients"));
-  REQUIRE(src.at("RaceConfig").at("LegalTyres") != dst.at("RaceConfig").at("LegalTyres"));
+  REQUIRE(src.at("RaceConfig").at("Cars").get<std::string>() == dst.at("RaceConfig").at("Cars").get<std::string>());
+  REQUIRE(src.at("RaceConfig").at("MaxClients").get<int>() == dst.at("RaceConfig").at("MaxClients").get<int>());
+  REQUIRE(src.at("RaceConfig").at("LegalTyres").get<std::string>() != dst.at("RaceConfig").at("LegalTyres").get<std::string>());
   REQUIRE(src.at("EntryList") != dst.at("EntryList"));
   REQUIRE(dst.at("EntryList").at("CAR_0").at("ClassID").get<std::string>() == "00000000-0000-0000-0000-000000000000");
+  REQUIRE(src.at("EntryList").at("CAR_0").at("Skin").get<std::string>() == dst.at("EntryList").at("CAR_0").at("Skin").get<std::string>());
 }
