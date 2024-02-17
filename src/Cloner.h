@@ -20,7 +20,7 @@ class Cloner {
  public:
   static void clone(const json& src, json& dst, const ClonerOptions& options);
  protected:
-  static void clone_weather_subfield(const json &src, json &dst, const std::string &src_key, const std::string &dst_key = "");
+  static void clone_subfield(const json &src, json &dst, const std::string &src_key, const std::string &dst_key = "");
 };
 
 } // Cloner

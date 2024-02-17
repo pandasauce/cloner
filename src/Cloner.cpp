@@ -42,7 +42,7 @@ void Cloner::clone(const json &src, json &dst, const ClonerOptions &options) {
       throw std::exception{};
     }
     json src_weather = src.at("RaceConfig").at("Weather").at("WEATHER_0");
-    json dst_weather = dst.at("RaceConfig").at("Weather").at("WEATHER_0");
+    json &dst_weather = dst.at("RaceConfig").at("Weather").at("WEATHER_0");
     bool src_is_new = !src_weather.contains("CMGraphics") && src_weather.contains("PracticeGraphicsName")
         && src_weather.contains("TrackWetness");
     bool dst_is_new = !dst_weather.contains("CMGraphics") && dst_weather.contains("PracticeGraphicsName")
@@ -56,31 +56,30 @@ void Cloner::clone(const json &src, json &dst, const ClonerOptions &options) {
           src.at("RaceConfig").at("Weather").at("WEATHER_0");
     } else {
       // Only clone the known-compatible fields
-      clone_weather_subfield(src, dst, "BaseTemperatureAmbient");
-      clone_weather_subfield(src, dst, "BaseTemperatureRoad");
-      clone_weather_subfield(src, dst, "VariationAmbient");
-      clone_weather_subfield(src, dst, "VariationRoad");
-      clone_weather_subfield(src, dst, "Graphics");
-      clone_weather_subfield(src, dst, "Graphics", "PracticeGraphicsName");
-      clone_weather_subfield(src, dst, "WindBaseDirection");
-      clone_weather_subfield(src, dst, "WindBaseSpeedMax");
-      clone_weather_subfield(src, dst, "WindBaseSpeedMin");
-      clone_weather_subfield(src, dst, "WindVariationDirection");
-      clone_weather_subfield(src, dst, "CMWFXDate");
-      clone_weather_subfield(src, dst, "CMWFXDateUnModified");
-      clone_weather_subfield(src, dst, "CMWFXTimeMulti");
-      clone_weather_subfield(src, dst, "CMWFXType");
-      clone_weather_subfield(src, dst, "CMWFXDate", "CMWFXPracticeDate");
+      clone_subfield(src_weather, dst_weather, "BaseTemperatureAmbient");
+      clone_subfield(src_weather, dst_weather, "BaseTemperatureRoad");
+      clone_subfield(src_weather, dst_weather, "VariationAmbient");
+      clone_subfield(src_weather, dst_weather, "VariationRoad");
+      clone_subfield(src_weather, dst_weather, "Graphics");
+      clone_subfield(src_weather, dst_weather, "Graphics", "PracticeGraphicsName");
+      clone_subfield(src_weather, dst_weather, "WindBaseDirection");
+      clone_subfield(src_weather, dst_weather, "WindBaseSpeedMax");
+      clone_subfield(src_weather, dst_weather, "WindBaseSpeedMin");
+      clone_subfield(src_weather, dst_weather, "WindVariationDirection");
+      clone_subfield(src_weather, dst_weather, "CMWFXDate");
+      clone_subfield(src_weather, dst_weather, "CMWFXDateUnModified");
+      clone_subfield(src_weather, dst_weather, "CMWFXTimeMulti");
+      clone_subfield(src_weather, dst_weather, "CMWFXType");
+      clone_subfield(src_weather, dst_weather, "CMWFXDate", "CMWFXPracticeDate");
     }
   }
 }
 
-void Cloner::clone_weather_subfield(const json &src,
-                                    json &dst,
-                                    const std::string &src_key,
-                                    const std::string &dst_key) {
+void Cloner::clone_subfield(const json &src_weather,
+                            json &dst_weather,
+                            const std::string &src_key,
+                            const std::string &dst_key) {
   const std::string _dst_key = dst_key.empty() ? src_key : dst_key;
-  dst.at("RaceConfig").at("Weather").at("WEATHER_0").at(_dst_key) =
-      src.at("RaceConfig").at("Weather").at("WEATHER_0").at(src_key);
+  dst_weather.at(_dst_key) = src_weather.at(src_key);
 }
 } // Cloner
