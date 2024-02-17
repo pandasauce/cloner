@@ -17,7 +17,7 @@ void Cloner::clone(const json &src, json &dst, const ClonerOptions &options) {
       dst.at("EntryList") = src.at("EntryList");
       bool src_is_new = src.at("EntryList").at("CAR_0").contains("CSPCarFlags");
       if (!src_is_new) {
-        for (auto it : dst.at("EntryList")) {
+        for (auto &it : dst.at("EntryList")) {
           it["ClassID"] = "00000000-0000-0000-0000-000000000000";
           it["ConnectAsSpectator"] = false;
           json csp_car_flags;
