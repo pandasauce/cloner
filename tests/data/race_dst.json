@@ -580,7 +580,7 @@
         "TyreWearRate": 0,
         "Weather": {
             "WEATHER_0": {
-                "BaseTemperatureAmbient": 21,
+                "BaseTemperatureAmbient": 69,
                 "BaseTemperatureRoad": 4,
                 "CMWFXDate": 1707480000,
                 "CMWFXDateUnModified": 1707480000,

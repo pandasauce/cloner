@@ -17,12 +17,15 @@ TEST_CASE("Cloning with options") {
   file_dst.close();
 
   REQUIRE(src != dst);
-  auto opts = Cloner::ClonerOptions(true, false, true, true, false);
+  REQUIRE(src.at("RaceConfig").at("Weather").at("WEATHER_0").at("BaseTemperatureAmbient").get<int>() != dst.at("RaceConfig").at("Weather").at("WEATHER_0").at("BaseTemperatureAmbient").get<int>());
+  auto opts = Cloner::ClonerOptions(true, false, true, true, true);
   Cloner::Cloner::clone(src, dst, opts);
   REQUIRE(src.at("RaceConfig").at("Cars").get<std::string>() == dst.at("RaceConfig").at("Cars").get<std::string>());
   REQUIRE(src.at("RaceConfig").at("MaxClients").get<int>() == dst.at("RaceConfig").at("MaxClients").get<int>());
+  // this is a negative test on purpose
   REQUIRE(src.at("RaceConfig").at("LegalTyres").get<std::string>() != dst.at("RaceConfig").at("LegalTyres").get<std::string>());
   REQUIRE(src.at("EntryList") != dst.at("EntryList"));
   REQUIRE(dst.at("EntryList").at("CAR_0").at("ClassID").get<std::string>() == "00000000-0000-0000-0000-000000000000");
   REQUIRE(src.at("EntryList").at("CAR_0").at("Skin").get<std::string>() == dst.at("EntryList").at("CAR_0").at("Skin").get<std::string>());
+  REQUIRE(src.at("RaceConfig").at("Weather").at("WEATHER_0").at("BaseTemperatureAmbient").get<int>() == dst.at("RaceConfig").at("Weather").at("WEATHER_0").at("BaseTemperatureAmbient").get<int>());
 }
